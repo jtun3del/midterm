@@ -10,7 +10,7 @@ var logger = LogManager.Setup().LoadConfigurationFromFile(path).GetCurrentClassL
 
 logger.Info("program started");
 //grab user file name
-Console.WriteLine("1: mario \n 2: sf2 \n dk");
+Console.WriteLine("1: mario \n2: sf2 \n3: dk");
 string filename = "";
 string num = Console.ReadLine();
 Character placeholder = new Character();
@@ -61,7 +61,7 @@ do
     // display choices to user
     Console.WriteLine("1) Display Character Characters");
     Console.WriteLine("2) Add Character Character");
-    Console.WriteLine("3) Remove Character Character");
+    Console.WriteLine("3) Remove Character Character \n4) Edit character");
     Console.WriteLine("Enter to quit");
     // input selection
     string? choice = Console.ReadLine();
@@ -103,6 +103,34 @@ do
             else
             {
                 chars.Remove(character);
+                // serialize list<CharacterCharacter> into json file
+                File.WriteAllText(filename, JsonSerializer.Serialize(chars));
+                logger.Info($"Character Id {Id} removed");
+            }
+        }
+        else
+        {
+            logger.Error("Invalid Id");
+        }
+    }
+    else if  (choice == "4"){
+        //character editor
+        Console.WriteLine("Enter the Id of the character to edit:");
+        if (UInt32.TryParse(Console.ReadLine(), out UInt32 Id))
+        {
+            Character? character = chars.FirstOrDefault(c => c.Id == Id);
+            if (character == null)
+            {
+                logger.Error($"Character Id {Id} not found");
+            }
+            else
+            {
+                chars.Remove(character);
+                //add char
+                placeholder.Id = Id;
+                InputCharacter(placeholder);
+                chars.Add(placeholder);
+                logger.Info($"character {Id} edited");
                 // serialize list<CharacterCharacter> into json file
                 File.WriteAllText(filename, JsonSerializer.Serialize(chars));
                 logger.Info($"Character Id {Id} removed");
